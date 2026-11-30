@@ -1,0 +1,212 @@
+/* CampusIQ Focus Timer */
+
+.ciq-ft {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ciq-ft-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: stretch;
+}
+
+.ciq-ft-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.ciq-ft-hero--focus {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(59, 130, 246, 0.14), transparent 62%),
+    radial-gradient(circle at 50% 80%, rgba(124, 58, 237, 0.12), transparent 62%),
+    var(--bg-surface);
+}
+
+.ciq-ft-hero--short-break {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(34, 211, 238, 0.14), transparent 62%),
+    radial-gradient(circle at 50% 80%, rgba(52, 211, 153, 0.1), transparent 62%),
+    var(--bg-surface);
+}
+
+.ciq-ft-hero--long-break {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(124, 58, 237, 0.16), transparent 62%),
+    radial-gradient(circle at 50% 80%, rgba(34, 211, 238, 0.1), transparent 62%),
+    var(--bg-surface);
+}
+
+.ciq-ft-modes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.32rem;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 15, 30, 0.78);
+  border: 1px solid var(--border-subtle);
+}
+
+.ciq-ft-mode-btn {
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
+}
+
+.ciq-ft-mode-btn:hover {
+  color: var(--text-primary);
+}
+
+.ciq-ft-mode-btn--active {
+  color: var(--text-inverse);
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.24), rgba(124, 58, 237, 0.24));
+  border-color: rgba(99, 102, 241, 0.42);
+}
+
+/* Circular Countdown Ring */
+.ciq-ft-ring-wrap {
+  position: relative;
+  width: 276px;
+  height: 276px;
+  display: grid;
+  place-items: center;
+}
+
+.ciq-ft-ring-svg {
+  transform: rotate(-90deg);
+}
+
+.ciq-ft-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.ciq-ft-mode-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-cyan);
+}
+
+.ciq-ft-clock {
+  font-family: var(--font-display);
+  font-size: 3.45rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.ciq-ft-status-sub {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.ciq-ft-cycle-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ciq-ft-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.22);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  transition: background-color var(--duration-base) ease, box-shadow var(--duration-base) ease;
+}
+
+.ciq-ft-dot--filled {
+  background: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.55);
+}
+
+.ciq-ft-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.ciq-ft-complete-banner {
+  width: 100%;
+  max-width: 460px;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+/* Daily Summary Log */
+.ciq-ft-log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+
+.ciq-ft-log-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.68rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 1020px) {
+  .ciq-ft-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .ciq-ft-ring-wrap {
+    width: 240px;
+    height: 240px;
+  }
+
+  .ciq-ft-clock {
+    font-size: 2.85rem;
+  }
+}

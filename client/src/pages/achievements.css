@@ -1,0 +1,210 @@
+/* CampusIQ Achievements & Gamification */
+
+.ciq-ach {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Tasteful Celebratory Banner */
+@keyframes ciqCelebrationGlow {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ciqTrophyFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.ciq-ach-celebration {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 1.35rem;
+  background:
+    radial-gradient(circle at 12% 50%, rgba(34, 211, 238, 0.18), transparent 45%),
+    radial-gradient(circle at 88% 50%, rgba(124, 58, 237, 0.2), transparent 50%),
+    rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  box-shadow: 0 12px 30px -10px rgba(34, 211, 238, 0.28);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  animation: ciqCelebrationGlow 320ms var(--ease-out);
+}
+
+.ciq-ach-celebration__left {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.ciq-ach-celebration__emblem {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--gradient-brand);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.55);
+  animation: ciqTrophyFloat 2.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.ciq-ach-mid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.ciq-milestones-track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.ciq-milestone-step {
+  padding: 0.6rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.ciq-milestone-step--reached {
+  border-color: rgba(34, 211, 238, 0.42);
+  background: rgba(34, 211, 238, 0.08);
+}
+
+.ciq-milestone-step__name {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ciq-milestone-step__xp {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* Badges Grid */
+.ciq-badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+  gap: 1rem;
+}
+
+.ciq-badge-card {
+  padding: 1.15rem;
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.74);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  transition:
+    border-color var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
+}
+
+.ciq-badge-card:hover {
+  transform: translateY(-2px);
+}
+
+.ciq-badge-card--unlocked {
+  border-color: rgba(34, 211, 238, 0.36);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(59, 130, 246, 0.14), transparent 55%),
+    rgba(15, 23, 42, 0.86);
+  box-shadow: 0 10px 26px -12px rgba(34, 211, 238, 0.25);
+}
+
+.ciq-badge-card--locked {
+  opacity: 0.86;
+}
+
+.ciq-badge-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ciq-badge-emblem {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ciq-badge-emblem--unlocked {
+  background: var(--gradient-brand);
+  color: #ffffff;
+  box-shadow: 0 6px 18px -4px rgba(99, 102, 241, 0.55);
+}
+
+.ciq-badge-emblem--locked {
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.ciq-badge-card__title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ciq-badge-card__desc {
+  margin: 0.3rem 0 0;
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.ciq-badge-condition {
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-xs);
+  background: rgba(10, 15, 30, 0.65);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1020px) {
+  .ciq-ach-mid {
+    grid-template-columns: 1fr;
+  }
+
+  .ciq-milestones-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .ciq-milestones-track {
+    grid-template-columns: 1fr;
+  }
+}

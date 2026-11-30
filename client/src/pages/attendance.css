@@ -1,0 +1,358 @@
+/* CampusIQ Attendance Intelligence Module */
+
+.ciq-att {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ciq-att-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: stretch;
+}
+
+/* Input Controls */
+.ciq-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.ciq-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.ciq-field__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.ciq-field__hint {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.ciq-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 0.94rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.ciq-input:hover {
+  border-color: var(--border-strong);
+}
+
+.ciq-input:focus {
+  outline: none;
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+}
+
+.ciq-input--error {
+  border-color: var(--status-danger);
+}
+
+.ciq-input--error:focus {
+  border-color: var(--status-danger);
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.18);
+}
+
+.ciq-field__error {
+  font-size: 0.74rem;
+  color: var(--status-danger);
+  line-height: 1.3;
+}
+
+.ciq-preset-row {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.ciq-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ciq-chip-btn {
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.ciq-chip-btn:hover {
+  border-color: var(--border-accent);
+  color: var(--text-primary);
+}
+
+.ciq-chip-btn--active {
+  border-color: rgba(34, 211, 238, 0.45);
+  background: var(--cyan-soft);
+  color: var(--accent-cyan);
+}
+
+/* Visual Semicircular Gauge */
+.ciq-gauge-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.ciq-gauge-box {
+  position: relative;
+  width: 244px;
+  height: 142px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ciq-gauge-center {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.ciq-gauge-value {
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.ciq-gauge-caption {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.ciq-status-banner {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 23, 42, 0.72);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.ciq-status-banner--safe {
+  border-color: rgba(52, 211, 153, 0.3);
+  background: rgba(52, 211, 153, 0.08);
+}
+
+.ciq-status-banner--warning {
+  border-color: rgba(251, 191, 36, 0.32);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.ciq-status-banner--critical {
+  border-color: rgba(248, 113, 113, 0.35);
+  background: rgba(248, 113, 113, 0.09);
+}
+
+/* Projections & Chart */
+.ciq-att-mid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1.1rem;
+}
+
+.ciq-att-chart {
+  width: 100%;
+  height: 230px;
+  min-width: 0;
+}
+
+.ciq-proj-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ciq-proj-box {
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ciq-proj-box__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ciq-proj-box__title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ciq-proj-box__val {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Tomorrow Simulator */
+.ciq-tomorrow-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.ciq-stepper-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-default);
+  background: rgba(15, 23, 42, 0.85);
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.ciq-stepper-btn:hover:not(:disabled) {
+  border-color: var(--accent-cyan);
+  background: var(--cyan-soft);
+}
+
+.ciq-stepper-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ciq-tomorrow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.ciq-scenario-card {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.74);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition:
+    border-color var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
+}
+
+.ciq-scenario-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-2px);
+}
+
+.ciq-scenario-card--disabled {
+  opacity: 0.62;
+}
+
+.ciq-scenario-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ciq-scenario-card__title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ciq-scenario-card__desc {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  margin-top: 0.18rem;
+}
+
+.ciq-scenario-card__metric {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ciq-scenario-card__pct {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+@media (max-width: 1120px) {
+  .ciq-att-top,
+  .ciq-att-mid {
+    grid-template-columns: 1fr;
+  }
+
+  .ciq-tomorrow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ciq-form-grid,
+  .ciq-tomorrow-grid {
+    grid-template-columns: 1fr;
+  }
+}
